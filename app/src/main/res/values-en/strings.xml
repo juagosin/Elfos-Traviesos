@@ -14,6 +14,23 @@
     <string name="home_favorite_add">Add to favourites</string>
     <string name="home_search_placeholder">Search adventures...</string>
 
+    <!-- Tags -->
+    <string name="tag_food">Food</string>
+    <string name="tag_adventure">Adventure</string>
+    <string name="tag_bathroom">Bathroom</string>
+    <string name="tag_snow">Snow</string>
+    <string name="tag_danger">Danger</string>
+    <string name="tag_mystery">Mystery</string>
+    <string name="tag_treasure">Treasure</string>
+    <string name="tag_festival">Festival</string>
+    <string name="tag_kitchen">Kitchen</string>
+    <string name="tag_clothes">Clothes</string>
+    <string name="tag_bedroom">Bedroom</string>
+    <string name="tag_livingroom">Living room</string>
+    <string name="tag_easy">Easy</string>
+    <string name="tag_medium">Medium</string>
+    <string name="tag_hard">Hard</string>
+
     <!-- Ideas screen -->
     <string name="ideas_title">Brainstorming</string>
     <string name="ideas_input_placeholder">Write the materials you have available and tap the magic button so the elves can suggest new ideas.</string>

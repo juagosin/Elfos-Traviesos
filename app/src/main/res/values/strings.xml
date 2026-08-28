@@ -14,6 +14,23 @@
     <string name="home_favorite_add">Add to favorites</string>
     <string name="home_search_placeholder">Buscar aventuras...</string>
 
+    <!-- Tags -->
+    <string name="tag_food">Comida</string>
+    <string name="tag_adventure">Aventura</string>
+    <string name="tag_bathroom">Baño</string>
+    <string name="tag_snow">Nieve</string>
+    <string name="tag_danger">Peligro</string>
+    <string name="tag_mystery">Misterio</string>
+    <string name="tag_treasure">Tesoro</string>
+    <string name="tag_festival">Fiesta</string>
+    <string name="tag_kitchen">Cocina</string>
+    <string name="tag_clothes">Ropa</string>
+    <string name="tag_bedroom">Dormitorio</string>
+    <string name="tag_livingroom">Salón</string>
+    <string name="tag_easy">Fácil</string>
+    <string name="tag_medium">Media</string>
+    <string name="tag_hard">Difícil</string>
+
     <!-- Ideas screen -->
     <string name="ideas_title">Tormenta de Ideas</string>
     <string name="ideas_input_placeholder">Escribe los materiales de los que dispones y dale al botón mágico para que los elfos te sugieran nuevas ideas</string>
