@@ -1,5 +1,6 @@
 package com.calleserpis.elfonavidenyo.common
 
+import com.calleserpis.elfonavidenyo.R
 import com.calleserpis.elfonavidenyo.domain.model.ElfTag
 
 object ElfTags {
@@ -50,4 +51,23 @@ object ElfTags {
 
     fun findByLabel(label: String): ElfTag? =
         all.firstOrNull { it.label.equals(label, ignoreCase = true) }
+
+    fun labelResId(label: String): Int? = when (label.uppercase()) {
+        FOOD.label -> R.string.tag_food
+        ADVENTURE.label -> R.string.tag_adventure
+        BATHROOM.label -> R.string.tag_bathroom
+        SNOW.label -> R.string.tag_snow
+        DANGER.label -> R.string.tag_danger
+        MYSTERY.label -> R.string.tag_mystery
+        TREASURE.label -> R.string.tag_treasure
+        FESTIVAL.label -> R.string.tag_festival
+        KITCHEN.label -> R.string.tag_kitchen
+        CLOTHES.label -> R.string.tag_clothes
+        BEDROOM.label -> R.string.tag_bedroom
+        LIVINGROOM.label -> R.string.tag_livingroom
+        EASY.label -> R.string.tag_easy
+        MEDIUM.label -> R.string.tag_medium
+        HARD.label -> R.string.tag_hard
+        else -> null
+    }
 }

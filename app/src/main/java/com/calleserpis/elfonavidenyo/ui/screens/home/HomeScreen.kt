@@ -207,6 +207,7 @@ fun ElfTagChip(
     modifier: Modifier = Modifier
 ) {
     val resolvedTag = ElfTags.findByLabel(tag.label)
+    val localizedLabel = ElfTags.labelResId(tag.label)?.let { stringResource(it) } ?: tag.label
     val color = resolvedTag?.let { Color(it.colortype) } ?: MaterialTheme.colorScheme.primary
     Box(
         contentAlignment = Alignment.Center,
@@ -216,7 +217,7 @@ fun ElfTagChip(
             .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Text(
-            text = tag.label,
+            text = localizedLabel,
             style = MaterialTheme.typography.labelSmall,
             color = color,
             fontWeight = FontWeight.SemiBold
