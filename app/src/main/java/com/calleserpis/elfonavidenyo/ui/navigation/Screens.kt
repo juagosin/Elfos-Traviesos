@@ -22,6 +22,11 @@ sealed class Screens{
 
     @Serializable
     data object Ideas: Screens() {
+          val icon: ImageVector = Icons.Default.Info
+    }
+
+    @Serializable
+    data object Info: Screens() {
          val icon: ImageVector = Icons.Default.Info
     }
 

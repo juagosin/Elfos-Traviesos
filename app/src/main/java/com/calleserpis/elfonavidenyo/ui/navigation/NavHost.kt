@@ -10,6 +10,7 @@ import com.calleserpis.elfonavidenyo.ui.screens.detail.DetailScreen
 import com.calleserpis.elfonavidenyo.ui.screens.favourites.FavouritesScreen
 import com.calleserpis.elfonavidenyo.ui.screens.home.HomeScreen
 import com.calleserpis.elfonavidenyo.ui.screens.ideas.IdeasScreen
+import com.calleserpis.elfonavidenyo.ui.screens.info.InfoScreen
 
 @Composable
 fun ElfNavHost(modifier: Modifier = Modifier, navController: NavHostController) {
@@ -34,6 +35,9 @@ fun ElfNavHost(modifier: Modifier = Modifier, navController: NavHostController) 
         }
         composable<Screens.Ideas> {
             IdeasScreen()
+        }
+        composable<Screens.Info> {
+            InfoScreen()
         }
         composable<Screens.Detail> { backStackEntry ->
             val detail: Screens.Detail = backStackEntry.toRoute()

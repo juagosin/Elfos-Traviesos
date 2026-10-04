@@ -110,14 +110,24 @@ class IdeasViewModel @Inject constructor(
             } catch (e: Exception) {
                 Log.e("IdeasViewModel", "Error al pedir ideas a los elfos", e)
 
+                val errorDetails = e.fullMessage()
                 val friendlyMessageResId = when {
-                    e.message?.contains("Default FirebaseApp is not initialized", ignoreCase = true) == true ||
-                            e.message?.contains("NO_APP", ignoreCase = true) == true ->
+                    errorDetails.contains("Default FirebaseApp is not initialized", ignoreCase = true) ||
+                            errorDetails.contains("NO_APP", ignoreCase = true) ->
                         R.string.ideas_error_firebase_not_configured
 
-                    e.message?.contains("model", ignoreCase = true) == true &&
-                            e.message?.contains("not found", ignoreCase = true) == true ->
+                    errorDetails.contains("model", ignoreCase = true) &&
+                            errorDetails.contains("not found", ignoreCase = true) ->
                         R.string.ideas_error_model_not_found
+
+                    errorDetails.contains("app check", ignoreCase = true) ||
+                            errorDetails.contains("app attestation", ignoreCase = true) ||
+                            errorDetails.contains("app verification", ignoreCase = true) ||
+                            errorDetails.contains("app not verified", ignoreCase = true) ||
+                            errorDetails.contains("PERMISSION_DENIED", ignoreCase = true) ||
+                            errorDetails.contains("UNAUTHENTICATED", ignoreCase = true) ||
+                            errorDetails.contains("403", ignoreCase = true) ->
+                        R.string.ideas_error_app_verification
 
                     else ->
                         R.string.ideas_error_generic
@@ -215,6 +225,14 @@ class IdeasViewModel @Inject constructor(
                 title = title,
                 description = description
             )
+        }
+    }
+
+    private fun Throwable.fullMessage(): String = buildString {
+        var current: Throwable? = this@fullMessage
+        while (current != null) {
+            appendLine(current.message.orEmpty())
+            current = current.cause
         }
     }
 }

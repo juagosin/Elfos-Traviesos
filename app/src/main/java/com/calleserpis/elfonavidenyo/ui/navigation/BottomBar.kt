@@ -70,6 +70,31 @@ fun ElfBottomBar(navController: NavHostController) {
         )
         NavigationBarItem(
             label = {
+                Text(text = stringResource(R.string.bottom_bar_info))
+            },
+            selected = currentRoute?.contains("Info") == true,
+            onClick = {
+                navController.navigate(Screens.Info){
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+
+                    launchSingleTop = true
+
+                    restoreState = true
+                }
+            },
+            icon = {
+                Icon( Screens.Info.icon, contentDescription = "")
+            },
+            colors = NavigationBarItemDefaults.colors(
+                selectedIconColor = Color.Red,
+                selectedTextColor = Color.Red,
+                indicatorColor = Color.Transparent
+            )
+        )
+/*        NavigationBarItem(
+            label = {
                 Text(text = stringResource(R.string.bottom_bar_ideas))
             },
             selected = currentRoute?.contains("Ideas") == true,
@@ -92,6 +117,6 @@ fun ElfBottomBar(navController: NavHostController) {
                 selectedTextColor = Color.Red,
                 indicatorColor = Color.Transparent
             )
-        )
+        )*/
     }
 }

@@ -4,6 +4,7 @@
     <!-- Bottom bar -->
     <string name="bottom_bar_home">Home</string>
     <string name="bottom_bar_favourites">Favourites</string>
+    <string name="bottom_bar_info">Info</string>
     <string name="bottom_bar_ideas">Ideas</string>
 
     <!-- Top app bar -->
@@ -42,11 +43,16 @@
     <!-- Favourites screen -->
     <string name="favourites_empty_message">There are no favourite items yet.</string>
 
+    <!-- Info screen -->
+    <string name="info_title">Information</string>
+    <string name="info_description">Christmas Elf Adventures helps you prepare small Christmas adventures and playful elf surprises for the little ones at home. You can browse ready-made proposals, view their details, search by name or theme, and save your favourites so they are always close at hand. The app is designed to inspire you during Christmas with simple, fun, and easy-to-organise activities.</string>
+
     <!-- Ideas errors -->
     <string name="ideas_error_no_connection">No internet connection. Connect to use the elves´ magic.</string>
     <string name="ideas_error_empty_materials">First write down the materials you have at home.</string>
     <string name="ideas_error_no_ideas">I couldn´t get ideas at this moment. Please try again.</string>
     <string name="ideas_error_firebase_not_configured">It seems that Firebase is not properly configured. Make sure you have added the google-services.json file to the app module and configured Firebase in the project.</string>
-    <string name="ideas_error_model_not_found">The configured Gemini model is not available for your project. Check in the Firebase console that ´gemini-2.5-flash´ is enabled in Firebase AI Logic.</string>
-    <string name="ideas_error_generic">An error occurred while requesting ideas from the elves. Check your connection and try again.</string>
+    <string name="ideas_error_model_not_found">The configured Gemini model is not available for your project. Check in the Firebase console that ´gemini-2.5-flash-lite´ is enabled in Firebase AI Logic.</string>
+    <string name="ideas_error_app_verification">The app did not pass Firebase verification. Check App Check/Firebase AI Logic in the Firebase console.</string>
+    <string name="ideas_error_generic">An error occurred while requesting ideas from the elves. Please try again later.</string>
 </resources>
