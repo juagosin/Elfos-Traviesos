@@ -18,8 +18,8 @@ android {
         applicationId = "com.calleserpis.elfonavidenyo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.9"
+        versionCode = 32
+        versionName = "3.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
