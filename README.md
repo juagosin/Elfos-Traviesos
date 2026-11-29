@@ -35,8 +35,10 @@ Aplicación nativa desarrollada con Kotlin y Jetpack Compose. Los servicios
 conectados requieren una configuración propia de Firebase que no se incluye en
 el repositorio.
 
-Este proyecto se desarrolló como trabajo final del curso
-[AI Expert de DevExpert](https://devexpert.io/cursos/expert/ai).
+Este proyecto fue desarrollado como proyecto final del curso
+[AI Expert de DevExpert](https://devexpert.io/cursos/expert/ai). Puedes consultar
+la [ficha de Elfos Traviesos](https://devexpert.io/cursos/expert/ai/proyectos?#elfos-traviesos)
+en la galería de proyectos del curso.
 
 ## Licencias
 
