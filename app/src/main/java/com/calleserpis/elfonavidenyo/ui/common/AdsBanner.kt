@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.calleserpis.elfonavidenyo.R
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -24,9 +25,7 @@ fun ElfBottomBannerAd(
             AdView(context).apply {
                 // Banner estándar (320x50) adaptado al ancho
                 setAdSize(AdSize.BANNER)
-                // ID de prueba oficial para banners de Google
-                //adUnitId = "ca-app-pub-3940256099942544/6300978111" // ENTORNO DEV
-                adUnitId = "ca-app-pub-5233740529251048/7886638887" // ENTORNO PROD
+                adUnitId = context.getString(R.string.admob_banner_id)
                 loadAd(AdRequest.Builder().build())
             }
         }
