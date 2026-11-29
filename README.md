@@ -5,6 +5,14 @@ travesuras navideñas con elfos. Incluye propuestas listas para consultar y una
 función de inteligencia artificial que genera ideas a partir de los materiales
 disponibles en casa.
 
+## Capturas
+
+<p align="center">
+  <img src="screenshots/home_screen.jpg" width="240" alt="Pantalla de inicio" />
+  <img src="screenshots/detail_screen.jpg" width="240" alt="Detalle de una aventura" />
+  <img src="screenshots/fav_screen.jpg" width="240" alt="Pantalla de favoritos" />
+</p>
+
 ## Uso de la app
 
 - En **Inicio** puedes explorar las aventuras, buscar por nombre o temática y

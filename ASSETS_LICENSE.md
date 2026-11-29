@@ -7,6 +7,7 @@ content:
 - Raster images in `app/src/main/res/drawable/` (`.png`, `.jpg`, `.jpeg`,
   `.webp`, and `.gif` files).
 - Application icons in `app/src/main/res/mipmap-*/`.
+- Application screenshots in `screenshots/`.
 - Adventure titles, descriptions, and other editorial content in
   `app/src/main/assets/database/seed.sql`.
 - The application's name, logo, and branding.
