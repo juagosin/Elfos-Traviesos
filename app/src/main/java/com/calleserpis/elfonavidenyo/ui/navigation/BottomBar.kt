@@ -93,7 +93,7 @@ fun ElfBottomBar(navController: NavHostController) {
                 indicatorColor = Color.Transparent
             )
         )
-/*        NavigationBarItem(
+        NavigationBarItem(
             label = {
                 Text(text = stringResource(R.string.bottom_bar_ideas))
             },
@@ -117,6 +117,6 @@ fun ElfBottomBar(navController: NavHostController) {
                 selectedTextColor = Color.Red,
                 indicatorColor = Color.Transparent
             )
-        )*/
+        )
     }
 }

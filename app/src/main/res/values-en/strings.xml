@@ -35,10 +35,14 @@
     <!-- Ideas screen -->
     <string name="ideas_title">Brainstorming</string>
     <string name="ideas_input_placeholder">Write the materials you have available and tap the magic button so the elves can suggest new ideas.</string>
+    <string name="ideas_input_counter">%1$d/%2$d</string>
     <string name="ideas_button_magic">Magic</string>
     <string name="ideas_loading_message">Waiting for response...</string>
+    <string name="ideas_loading_configuration">Preparing the elves\' magic...</string>
+    <string name="ideas_feature_disabled">The elves\' magic is not available right now.</string>
+    <string name="ideas_privacy_hint">Do not include names, addresses, or other personal information.</string>
     <string name="ideas_magic_usage_hint">The elves can only use their magic 3 times a day. You have %1$d left today.</string>
-    <string name="ideas_magic_usage_exhausted">The elves´ magic has run out for today, please try again tomorrow.</string>
+    <string name="ideas_magic_usage_exhausted">The elves\' magic has run out for today, please try again tomorrow.</string>
 
     <!-- Favourites screen -->
     <string name="favourites_empty_message">There are no favourite items yet.</string>
@@ -46,13 +50,17 @@
     <!-- Info screen -->
     <string name="info_title">Information</string>
     <string name="info_description">Christmas Elf Adventures helps you prepare small Christmas adventures and playful elf surprises for the little ones at home. You can browse ready-made proposals, view their details, search by name or theme, and save your favourites so they are always close at hand. The app is designed to inspire you during Christmas with simple, fun, and easy-to-organise activities.</string>
+    <string name="info_ideas_title">How to use Ideas</string>
+    <string name="info_ideas_instructions">1. Enter the materials you have available.\n\n2. Tap Magic to receive three suggestions.\n\n3. You can make up to three requests per day on each device. Each request uses one attempt.\n\nDo not enter personal information, and review the suggestions before trying them.</string>
 
     <!-- Ideas errors -->
-    <string name="ideas_error_no_connection">No internet connection. Connect to use the elves´ magic.</string>
+    <string name="ideas_error_no_connection">No internet connection. Connect to use the elves\' magic.</string>
     <string name="ideas_error_empty_materials">First write down the materials you have at home.</string>
     <string name="ideas_error_no_ideas">I couldn´t get ideas at this moment. Please try again.</string>
     <string name="ideas_error_firebase_not_configured">It seems that Firebase is not properly configured. Make sure you have added the google-services.json file to the app module and configured Firebase in the project.</string>
-    <string name="ideas_error_model_not_found">The configured Gemini model is not available for your project. Check in the Firebase console that ´gemini-2.5-flash-lite´ is enabled in Firebase AI Logic.</string>
+    <string name="ideas_error_model_not_found">The configured Gemini model is not available for your project. Check the model selected in Firebase Remote Config.</string>
     <string name="ideas_error_app_verification">The app did not pass Firebase verification. Check App Check/Firebase AI Logic in the Firebase console.</string>
+    <string name="ideas_error_quota_exhausted">The magic usage limit has been temporarily reached. Please try again later.</string>
+    <string name="ideas_error_feature_disabled">The elves\' magic is not available right now.</string>
     <string name="ideas_error_generic">An error occurred while requesting ideas from the elves. Please try again later.</string>
 </resources>

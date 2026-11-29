@@ -8,6 +8,10 @@ import com.calleserpis.elfonavidenyo.data.datastore.IdeasUsageDataStore
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.Schema
+import com.google.firebase.ai.type.generationConfig
+import com.google.firebase.remoteconfig.remoteConfig
+import com.google.firebase.remoteconfig.remoteConfigSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,19 +32,45 @@ class IdeasViewModel @Inject constructor(
         ignoreUnknownKeys = true
     }
 
+    private val remoteConfig = Firebase.remoteConfig
+
     init {
+        configureRemoteConfig()
+
         viewModelScope.launch {
             val usage = ideasUsageDataStore.getCurrentUsage()
             val remaining = (MAX_USES_PER_DAY - usage.usedCount).coerceAtLeast(0)
-            _state.update { it.copy(remainingUsesToday = remaining) }
+            _state.update {
+                it.copy(
+                    remainingUsesToday = remaining,
+                    isUsageLoading = false,
+                )
+            }
         }
     }
 
     fun onInputChange(newText: String) {
-        _state.update { it.copy(inputText = newText, errorMessageResId = null) }
+        _state.update {
+            it.copy(
+                inputText = newText.take(MAX_IDEAS_INPUT_LENGTH),
+                errorMessageResId = null,
+            )
+        }
     }
 
     fun onMagicClick(isOnline: Boolean) {
+        if (_state.value.isLoading) return
+
+        if (_state.value.isConfigLoading ||
+            _state.value.isUsageLoading ||
+            !_state.value.isFeatureEnabled
+        ) {
+            _state.update {
+                it.copy(errorMessageResId = R.string.ideas_error_feature_disabled)
+            }
+            return
+        }
+
         if (!isOnline) {
             _state.update {
                 it.copy(
@@ -67,19 +97,43 @@ class IdeasViewModel @Inject constructor(
             return
         }
 
-        viewModelScope.launch {
-            _state.update {
-                it.copy(
-                    isLoading = true,
-                    errorMessageResId = null
-                )
-            }
+        _state.update {
+            it.copy(
+                isLoading = true,
+                errorMessageResId = null,
+            )
+        }
 
+        viewModelScope.launch {
             try {
                 val prompt = buildPrompt(materials)
+                val usageAfterAttempt = ideasUsageDataStore.incrementUsage()
+                val remaining =
+                    (MAX_USES_PER_DAY - usageAfterAttempt.usedCount).coerceAtLeast(0)
+                _state.update { it.copy(remainingUsesToday = remaining) }
 
+                val responseSchema = Schema.obj(
+                    mapOf(
+                        "ideas" to Schema.array(
+                            Schema.obj(
+                                mapOf(
+                                    "title" to Schema.string(),
+                                    "description" to Schema.string(),
+                                )
+                            )
+                        )
+                    )
+                )
                 val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-                    .generativeModel("gemini-2.5-flash-lite")
+                    .generativeModel(
+                        modelName = remoteConfig.getString(REMOTE_CONFIG_MODEL_NAME)
+                            .ifBlank { DEFAULT_MODEL_NAME },
+                        generationConfig = generationConfig {
+                            maxOutputTokens = 512
+                            responseMimeType = "application/json"
+                            this.responseSchema = responseSchema
+                        },
+                    )
 
                 val response = model.generateContent(prompt)
                 val text = response.text.orEmpty().trim()
@@ -96,15 +150,11 @@ class IdeasViewModel @Inject constructor(
 
                 val ideas = parseIdeas(text)
 
-                val usageAfterSuccess = ideasUsageDataStore.incrementUsage()
-                val remaining = (MAX_USES_PER_DAY - usageAfterSuccess.usedCount).coerceAtLeast(0)
-
                 _state.update {
                     it.copy(
                         isLoading = false,
                         ideas = ideas,
                         errorMessageResId = null,
-                        remainingUsesToday = remaining
                     )
                 }
             } catch (e: Exception) {
@@ -112,6 +162,11 @@ class IdeasViewModel @Inject constructor(
 
                 val errorDetails = e.fullMessage()
                 val friendlyMessageResId = when {
+                    errorDetails.contains("RESOURCE_EXHAUSTED", ignoreCase = true) ||
+                            errorDetails.contains("429", ignoreCase = true) ||
+                            errorDetails.contains("quota", ignoreCase = true) ->
+                        R.string.ideas_error_quota_exhausted
+
                     errorDetails.contains("Default FirebaseApp is not initialized", ignoreCase = true) ||
                             errorDetails.contains("NO_APP", ignoreCase = true) ->
                         R.string.ideas_error_firebase_not_configured
@@ -140,6 +195,35 @@ class IdeasViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    private fun configureRemoteConfig() {
+        remoteConfig.setConfigSettingsAsync(
+            remoteConfigSettings {
+                minimumFetchIntervalInSeconds = REMOTE_CONFIG_FETCH_INTERVAL_SECONDS
+                fetchTimeoutInSeconds = REMOTE_CONFIG_FETCH_TIMEOUT_SECONDS
+            }
+        )
+        remoteConfig.setDefaultsAsync(
+            mapOf(
+                REMOTE_CONFIG_IDEAS_ENABLED to false,
+                REMOTE_CONFIG_MODEL_NAME to DEFAULT_MODEL_NAME,
+            )
+        ).addOnCompleteListener {
+            updateRemoteConfigState()
+            remoteConfig.fetchAndActivate().addOnCompleteListener {
+                updateRemoteConfigState()
+            }
+        }
+    }
+
+    private fun updateRemoteConfigState() {
+        _state.update { state ->
+            state.copy(
+                isConfigLoading = false,
+                isFeatureEnabled = remoteConfig.getBoolean(REMOTE_CONFIG_IDEAS_ENABLED),
+            )
         }
     }
 
@@ -234,5 +318,13 @@ class IdeasViewModel @Inject constructor(
             appendLine(current.message.orEmpty())
             current = current.cause
         }
+    }
+
+    private companion object {
+        const val REMOTE_CONFIG_IDEAS_ENABLED = "ideas_enabled"
+        const val REMOTE_CONFIG_MODEL_NAME = "ideas_model_name"
+        const val DEFAULT_MODEL_NAME = "gemini-3.5-flash-lite"
+        const val REMOTE_CONFIG_FETCH_INTERVAL_SECONDS = 3600L
+        const val REMOTE_CONFIG_FETCH_TIMEOUT_SECONDS = 10L
     }
 }

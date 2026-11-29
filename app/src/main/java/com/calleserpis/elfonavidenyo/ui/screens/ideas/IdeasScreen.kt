@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -55,9 +54,8 @@ fun IdeasScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight(0.5f)
                     .padding(horizontal = 16.dp, vertical = 24.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -71,8 +69,7 @@ fun IdeasScreen(
                     value = state.inputText,
                     onValueChange = viewModel::onInputChange,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f, fill = true),
+                        .fillMaxWidth(),
                     minLines = 2,
                     maxLines = 3,
                     placeholder = {
@@ -80,17 +77,31 @@ fun IdeasScreen(
                             text = stringResource(R.string.ideas_input_placeholder),
                             style = MaterialTheme.typography.bodyMedium
                         )
+                    },
+                    supportingText = {
+                        Text(
+                            text = stringResource(
+                                R.string.ideas_input_counter,
+                                state.inputText.length,
+                                MAX_IDEAS_INPUT_LENGTH,
+                            )
+                        )
                     }
                 )
 
                 Text(
-                    text = if (state.remainingUsesToday > 0) {
-                        stringResource(
-                            id = R.string.ideas_magic_usage_hint,
-                            state.remainingUsesToday
-                        )
-                    } else {
-                        stringResource(id = R.string.ideas_magic_usage_exhausted)
+                    text = when {
+                        state.isConfigLoading || state.isUsageLoading ->
+                            stringResource(R.string.ideas_loading_configuration)
+                        !state.isFeatureEnabled ->
+                            stringResource(R.string.ideas_feature_disabled)
+                        state.remainingUsesToday > 0 ->
+                            stringResource(
+                                id = R.string.ideas_magic_usage_hint,
+                                state.remainingUsesToday
+                            )
+                        else ->
+                            stringResource(id = R.string.ideas_magic_usage_exhausted)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -99,12 +110,25 @@ fun IdeasScreen(
                         .padding(top = 8.dp)
                 )
 
+                Text(
+                    text = stringResource(R.string.ideas_privacy_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp)
+                )
+
                 Button(
                     onClick = {
                         val isOnline = isOnline(context)
                         viewModel.onMagicClick(isOnline)
                     },
-                    enabled = state.remainingUsesToday > 0 && !state.isLoading,
+                    enabled = state.isFeatureEnabled &&
+                            state.remainingUsesToday > 0 &&
+                            !state.isLoading &&
+                            !state.isConfigLoading &&
+                            !state.isUsageLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 16.dp, bottom = 4.dp, start = 16.dp, end = 16.dp)
@@ -189,5 +213,6 @@ private fun isOnline(context: Context): Boolean {
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     val network = connectivityManager.activeNetwork ?: return false
     val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
-    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 }

@@ -17,11 +17,13 @@ data class IdeasApiResponse(
 data class IdeasState(
     val inputText: String = "",
     val isLoading: Boolean = false,
+    val isConfigLoading: Boolean = true,
+    val isUsageLoading: Boolean = true,
+    val isFeatureEnabled: Boolean = false,
     @StringRes val errorMessageResId: Int? = null,
     val ideas: List<IdeaSuggestion> = emptyList(),
     val remainingUsesToday: Int = MAX_USES_PER_DAY,
 )
 
 const val MAX_USES_PER_DAY = 3
-
-
+const val MAX_IDEAS_INPUT_LENGTH = 300

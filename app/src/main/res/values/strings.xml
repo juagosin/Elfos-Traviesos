@@ -35,8 +35,12 @@
     <!-- Ideas screen -->
     <string name="ideas_title">Tormenta de Ideas</string>
     <string name="ideas_input_placeholder">Escribe los materiales de los que dispones y dale al botón mágico para que los elfos te sugieran nuevas ideas</string>
+    <string name="ideas_input_counter">%1$d/%2$d</string>
     <string name="ideas_button_magic">Magia</string>
     <string name="ideas_loading_message">Esperando respuesta...</string>
+    <string name="ideas_loading_configuration">Preparando la magia de los elfos...</string>
+    <string name="ideas_feature_disabled">La magia de los elfos no está disponible en este momento.</string>
+    <string name="ideas_privacy_hint">No incluyas nombres, direcciones ni otros datos personales.</string>
     <string name="ideas_magic_usage_hint">Los elfos solo pueden usar su magia 3 veces al día. Hoy te quedan %1$d.</string>
     <string name="ideas_magic_usage_exhausted">La magia de los elfos se ha agotado por hoy, inténtalo mañana de nuevo.</string>
 
@@ -46,13 +50,17 @@
     <!-- Info screen -->
     <string name="info_title">Información</string>
     <string name="info_description">Elfos Navideños te ayuda a preparar pequeñas aventuras y travesuras navideñas para sorprender a los más pequeños de casa. Puedes consultar propuestas ya preparadas, ver sus detalles, buscar por nombre o temática y guardar tus favoritas para tenerlas siempre a mano. La aplicación está pensada para inspirarte durante la Navidad con ideas sencillas, divertidas y fáciles de organizar.</string>
+    <string name="info_ideas_title">Cómo usar Ideas</string>
+    <string name="info_ideas_instructions">1. Escribe los materiales que tienes disponibles.\n\n2. Pulsa Magia para recibir tres propuestas.\n\n3. Puedes realizar hasta tres solicitudes al día por dispositivo. Cada solicitud consume un uso.\n\nNo introduzcas datos personales y revisa las propuestas antes de realizarlas.</string>
 
     <!-- Ideas errors -->
     <string name="ideas_error_no_connection">Sin conexión a internet. Conéctate para usar la magia de los elfos.</string>
     <string name="ideas_error_empty_materials">Escribe primero los materiales que tienes en casa.</string>
     <string name="ideas_error_no_ideas">No he podido obtener ideas en este momento. Inténtalo de nuevo.</string>
     <string name="ideas_error_firebase_not_configured">Parece que Firebase no está correctamente configurado. Asegúrate de haber añadido el archivo google-services.json al módulo app y de haber configurado Firebase en el proyecto.</string>
-    <string name="ideas_error_model_not_found">El modelo Gemini configurado no está disponible para tu proyecto. Revisa en la consola de Firebase que ´gemini-2.5-flash-lite´ esté habilitado en Firebase AI Logic.</string>
+    <string name="ideas_error_model_not_found">El modelo Gemini configurado no está disponible para tu proyecto. Revisa el modelo seleccionado en Firebase Remote Config.</string>
     <string name="ideas_error_app_verification">La app no ha superado la verificación de Firebase. Revisa App Check/Firebase AI Logic en la consola de Firebase.</string>
+    <string name="ideas_error_quota_exhausted">El límite de uso de la magia se ha alcanzado temporalmente. Inténtalo de nuevo más tarde.</string>
+    <string name="ideas_error_feature_disabled">La magia de los elfos no está disponible en este momento.</string>
     <string name="ideas_error_generic">Ha ocurrido un error al pedir ideas a los elfos. Inténtalo de nuevo más tarde.</string>
 </resources>

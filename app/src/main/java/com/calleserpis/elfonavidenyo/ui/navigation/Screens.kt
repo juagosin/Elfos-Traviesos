@@ -1,6 +1,7 @@
 package com.calleserpis.elfonavidenyo.ui.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Star
@@ -22,7 +23,7 @@ sealed class Screens{
 
     @Serializable
     data object Ideas: Screens() {
-          val icon: ImageVector = Icons.Default.Info
+          val icon: ImageVector = Icons.Default.Create
     }
 
     @Serializable
